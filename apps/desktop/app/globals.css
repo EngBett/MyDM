@@ -1,0 +1,23 @@
+@import "@mydm/ui/globals.css";
+
+/* Desktop-app specifics */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+input,
+textarea,
+pre,
+[data-selectable] {
+  -webkit-user-select: text;
+  user-select: text;
+}

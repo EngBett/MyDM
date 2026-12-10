@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 1430",
     "build": "next build",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
@@ -36,7 +36,7 @@
     "zustand": "^5",
     "sonner": "^2",
     "@fontsource-variable/source-sans-3": "^5",
-    "recharts": "^2.15.4"
+    "recharts": "3.8.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

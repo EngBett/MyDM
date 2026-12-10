@@ -1,19 +1,36 @@
-import { Button } from "@/components/ui/button"
+"use client"
 
-export default function Page() {
+import { DownloadsTable } from "@/components/downloads-table"
+import { StatusBar } from "@/components/status-bar"
+import { TitleBar } from "@/components/title-bar"
+import { Toolbar } from "@/components/toolbar"
+import { t, type I18nKey } from "@/lib/i18n"
+import { useDownloads, type Filter } from "@/stores/downloads"
+
+function title(f: Filter, queueName?: string) {
+  switch (f.kind) {
+    case "category":
+      return t(`cat.${f.category}` as I18nKey)
+    case "queue":
+      return queueName ?? "Queue"
+    default:
+      return t(`nav.${f.kind}` as I18nKey)
+  }
+}
+
+export default function Home() {
+  const filter = useDownloads((s) => s.filter)
+  const queues = useDownloads((s) => s.queues)
+  const queueName =
+    filter.kind === "queue"
+      ? queues.find((q) => q.id === filter.id)?.name
+      : undefined
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
+    <div className="flex h-full flex-col">
+      <TitleBar title={title(filter, queueName)} />
+      <Toolbar />
+      <DownloadsTable />
+      <StatusBar />
     </div>
   )
 }
