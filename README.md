@@ -2,6 +2,8 @@
 
 A fast, segmented download manager for Windows, macOS and Linux, with a browser extension for Chrome and Firefox that adds a **Download video** button to videos on web pages.
 
+MyDM is free and open source under the [MIT License](LICENSE). The source is at [github.com/EngBett/MyDM](https://github.com/EngBett/MyDM).
+
 ![MyDM main window](docs/screenshots/main.png)
 
 > **Legal note.** MyDM downloads content the user has the right to access. Respect copyright and each site's terms of service. DRM-protected content is not supported.
@@ -114,6 +116,14 @@ Push a tag like `v0.2.0`. The [release workflow](.github/workflows/release.yml) 
 - Cookies and authorization headers from the browser are kept **in memory only**, used for that download, and never logged. After a restart you need to send the download from the browser again.
 - The app's webview has no shell access. yt-dlp and FFmpeg run from Rust with fixed arguments.
 - No telemetry or analytics.
+
+## Contributing
+
+MyDM is open source and contributions are welcome. Open an issue to report a bug or suggest a feature, or send a pull request. Before submitting, run `pnpm lint` and `pnpm test`, and add a line to [CHANGELOG.md](CHANGELOG.md). [CLAUDE.md](CLAUDE.md) describes the architecture and conventions.
+
+## License
+
+MyDM is released under the [MIT License](LICENSE). Bundled third-party components keep their own licenses: FFmpeg is LGPL-2.1+ and yt-dlp is Unlicense. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Project layout
 
