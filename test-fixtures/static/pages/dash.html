@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DASH stream</title><style>body{font:16px system-ui;max-width:900px;margin:2rem auto;padding:0 1rem}video{width:100%;max-width:800px;background:#000}</style>
+<script src="https://cdn.jsdelivr.net/npm/dashjs@4.7.4/dist/dash.all.min.js"></script></head><body><h1>DASH (MSE / blob: src)</h1>
+<video id="v" controls muted playsinline></video>
+<script>dashjs.MediaPlayer().create().initialize(document.getElementById("v"), "/video/media/dash/manifest.mpd", false);</script>
+</body></html>

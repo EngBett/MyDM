@@ -15,5 +15,10 @@
     "fixtures:media": "bash test-fixtures/scripts/generate-media.sh",
     "ext:dev": "pnpm --filter @mydm/extension dev",
     "ext:build": "pnpm --filter @mydm/extension build:all"
+  },
+  "pnpm": {
+    "overrides": {
+      "@wxt-dev/module-react>@vitejs/plugin-react": "5.2.0"
+    }
   }
 }

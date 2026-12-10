@@ -13,4 +13,7 @@ apps/desktop/src-tauri/binaries/*
 test-fixtures/static/video/media/
 *.mydm-part
 .env*
+!apps/extension/.env
+!apps/extension/.env.store
+!apps/extension/.env.full
 *.key

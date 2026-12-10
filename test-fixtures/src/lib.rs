@@ -12,7 +12,8 @@
 //! - `/file/disposition`         `Content-Disposition: attachment; filename="report final.pdf"`
 //! - `/file/redirect`            302 → `/file/big.bin`
 //! - `/file/head-refused.bin`    405 on HEAD
-//! - `/video/*`                  static pages + generated media from `static/video`
+//! - `/video/*`                  manifests + generated media (`static/video`, see scripts/generate-media.sh)
+//! - `/pages/*`                  manual test pages for the extension widget (`/` redirects here)
 
 use std::{
     convert::Infallible,
@@ -30,7 +31,7 @@ use axum::{
     extract::State,
     http::{header, HeaderMap, Method, StatusCode},
     response::{IntoResponse, Response},
-    routing::{any, post},
+    routing::{any, get, post},
     Router,
 };
 use bytes::Bytes;
@@ -107,6 +108,8 @@ fn router_with(state: AppState) -> Router {
         .route("/file/head-refused.bin", any(head_refused))
         .route("/control/changes/bump", post(bump))
         .nest_service("/video", ServeDir::new(static_dir().join("video")))
+        .nest_service("/pages", ServeDir::new(static_dir().join("pages")))
+        .route("/", get(|| async { axum::response::Redirect::temporary("/pages/index.html") }))
         .layer(axum::middleware::from_fn_with_state(state.clone(), count))
         .with_state(state)
 }

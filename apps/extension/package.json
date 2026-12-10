@@ -1,0 +1,37 @@
+{
+  "name": "@mydm/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build:chrome-store": "wxt zip -b chrome --mode store",
+    "build:chrome-full": "wxt zip -b chrome --mode full",
+    "build:firefox": "wxt zip -b firefox --mode full",
+    "build:all": "pnpm build:chrome-store && pnpm build:chrome-full && pnpm build:firefox",
+    "postinstall": "wxt prepare",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-sans-3": "^5",
+    "@mydm/protocol": "workspace:*",
+    "@mydm/ui": "workspace:*",
+    "lucide-react": "^1.89.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@wxt-dev/module-react": "^1.2.2",
+    "postcss": "^8",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^3",
+    "wxt": "^0.21.5"
+  }
+}

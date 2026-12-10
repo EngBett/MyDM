@@ -437,7 +437,8 @@ fn output_template(file_name: &str) -> String {
 mod tests {
     use super::*;
 
-    /// Recorded from `yt-dlp --newline --progress-template "download:MYDM %(progress)j"`.
+    /// Real output of `yt-dlp --newline --progress-template "download:MYDM %(progress)j"` downloading the
+    /// fixture DASH stream (video + audio, fragmented, `--limit-rate 300K`); paths rewritten to /tmp/mydm.
     const RECORDED: &str = include_str!("../../tests/data/ytdlp-progress.txt");
 
     #[test]
@@ -456,9 +457,9 @@ mod tests {
         }
         assert!(n >= 5, "parsed {n} lines");
         // two streams (video then audio) are accumulated
-        assert_eq!(last.0, 1_500_000 + 300_000);
-        assert_eq!(last.1, Some(1_800_000));
-        assert_eq!(path.unwrap(), PathBuf::from("/tmp/out/Test pattern [abc].mp4"));
+        assert_eq!(last.0, 1_056_373 + 147_600);
+        assert_eq!(last.1, Some(1_056_373 + 147_600));
+        assert_eq!(path.unwrap(), PathBuf::from("/tmp/mydm/clip.mp4"));
         assert!(parse_progress_line("[download] 10% of 1MiB").is_none());
     }
 

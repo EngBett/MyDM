@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EME detection</title><style>body{font:16px system-ui;max-width:900px;margin:2rem auto;padding:0 1rem}video{width:100%;max-width:800px;background:#000}</style></head><body><h1>EME / DRM detection</h1>
+<p>This page only <em>asks</em> for a Clear Key key system (no protected media). The widget should say
+"This video is DRM-protected and can't be downloaded".</p>
+<video src="/video/media/sample.mp4" controls muted playsinline></video>
+<script>
+navigator.requestMediaKeySystemAccess?.("org.w3.clearkey", [{ initDataTypes: ["cenc"], videoCapabilities: [{ contentType: 'video/mp4; codecs="avc1.42E01E"' }] }]).catch(() => {});
+</script></body></html>

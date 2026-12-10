@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HLS stream</title><style>body{font:16px system-ui;max-width:900px;margin:2rem auto;padding:0 1rem}video{width:100%;max-width:800px;background:#000}</style>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.2/dist/hls.min.js"></script></head><body><h1>HLS (MSE / blob: src)</h1>
+<video id="v" controls muted playsinline></video>
+<script>
+const v = document.getElementById("v"), src = "/video/media/hls/master.m3u8";
+if (window.Hls && Hls.isSupported()) { const h = new Hls(); h.loadSource(src); h.attachMedia(v) } else v.src = src;
+</script></body></html>

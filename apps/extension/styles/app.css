@@ -1,0 +1,5 @@
+@import "@mydm/ui/globals.css";
+
+/* Scan the extension's own sources too (globals.css already scans packages/ui). */
+@source "../entrypoints";
+@source "../components";
