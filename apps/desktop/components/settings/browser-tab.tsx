@@ -135,7 +135,7 @@ export function BrowserTab({ s, set }: TabProps) {
         <CardHeader>
           <CardTitle>Pair a browser</CardTitle>
           <CardDescription>
-            Open the MyDM extension popup, choose “Pair with app” and type this
+            Click the MyDM toolbar icon in your browser and type this
             code. Codes expire after 5 minutes. {status?.pairedCount ?? 0}{" "}
             browser(s) paired.
           </CardDescription>

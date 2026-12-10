@@ -97,7 +97,11 @@ export function Widget({ tracker, container, onHideSite }: { tracker: VideoTrack
             className="cursor-grab touch-none active:cursor-grabbing"
             onPointerDown={(e) => {
               drag.current = { x: e.clientX, y: e.clientY, moved: false }
-              e.currentTarget.setPointerCapture(e.pointerId)
+              try {
+                e.currentTarget.setPointerCapture(e.pointerId)
+              } catch {
+                /* synthetic/inactive pointer */
+              }
             }}
             onPointerMove={(e) => {
               const d = drag.current

@@ -17,3 +17,4 @@ test-fixtures/static/video/media/
 !apps/extension/.env.store
 !apps/extension/.env.full
 *.key
+apps/extension/e2e/out/

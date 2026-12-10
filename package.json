@@ -5,7 +5,7 @@
   "packageManager": "pnpm@9.15.0",
   "scripts": {
     "dev": "pnpm --filter @mydm/desktop tauri dev",
-    "build": "pnpm --filter @mydm/desktop tauri build",
+    "build": "bash scripts/fetch-sidecars.sh && pnpm --filter @mydm/desktop tauri build --config src-tauri/tauri.sidecars.conf.json",
     "tauri": "pnpm --filter @mydm/desktop tauri",
     "lint": "pnpm -r --parallel lint && cargo clippy --workspace --all-targets -- -D warnings",
     "typecheck": "pnpm -r typecheck",
@@ -14,7 +14,9 @@
     "fixtures": "cargo run -p mydm-fixtures",
     "fixtures:media": "bash test-fixtures/scripts/generate-media.sh",
     "ext:dev": "pnpm --filter @mydm/extension dev",
-    "ext:build": "pnpm --filter @mydm/extension build:all"
+    "ext:build": "pnpm --filter @mydm/extension build:all",
+    "build:nosidecars": "pnpm --filter @mydm/desktop tauri build",
+    "sidecars": "bash scripts/fetch-sidecars.sh"
   },
   "pnpm": {
     "overrides": {

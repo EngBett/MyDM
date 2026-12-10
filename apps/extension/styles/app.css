@@ -1,5 +1,6 @@
 @import "@mydm/ui/globals.css";
 
-/* Scan the extension's own sources too (globals.css already scans packages/ui). */
+/* Vite inlines the import above, so its own `@source ".."` resolves relative to this file.
+   List every source tree explicitly. */
+@source "../../../packages/ui/src";
 @source "../entrypoints";
-@source "../components";

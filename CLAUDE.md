@@ -13,11 +13,13 @@ ffmpeg + yt-dlp on PATH for media tests (or `scripts/fetch-sidecars.sh`).
 |---|---|
 | Install | `pnpm install` |
 | Desktop dev | `pnpm dev` (= `pnpm --filter @mydm/desktop tauri dev`) |
-| Desktop build/installer | `pnpm build` |
+| Desktop build/installer | `pnpm build` (runs `scripts/fetch-sidecars.sh` first; `pnpm build:nosidecars` skips bundling) |
+| Fetch sidecars only | `pnpm sidecars` (pinned + SHA-256; LGPL ffmpeg — compiled from source on macOS; `FORCE=1` refetches) |
 | Frontend only (mock data in a browser) | `pnpm --filter @mydm/desktop dev` → http://localhost:3000 |
 | Extension dev (Chrome) | `pnpm ext:dev` |
 | Extension zips (chrome-store, chrome-full, firefox) | `pnpm ext:build` |
 | Fixture server | `pnpm fixtures` → http://127.0.0.1:8787 (`pnpm fixtures:media` generates HLS/DASH test media first) |
+| Extension widget e2e | `pnpm --filter @mydm/extension e2e` (Chrome for Testing via Puppeteer; needs fixtures running + `build:chrome-full`) |
 | All tests | `pnpm test` (TS vitest + `cargo test --workspace`) |
 | Rust tests | `cargo test --workspace` |
 | Lint | `pnpm lint` (eslint + `cargo clippy --workspace --all-targets -- -D warnings`) |
@@ -57,6 +59,11 @@ test-fixtures/           Rust fixture server (lib used by tests + `mydm-fixtures
 - Sidecars run from Rust with fixed args via `tokio::process` — the webview has **no** shell permission.
 - Bridge: 127.0.0.1 only, port 47821 (+9 fallback), 6-digit pairing → 256-bit token (stored hashed),
   Origin must be the extension origin recorded at pairing; web-page origins are rejected.
+- Tailwind in the extension: `styles/app.css` must `@source` packages/ui explicitly (Vite inlines the import,
+  so globals.css's own `@source` resolves against the wrong dir). Widget CSS is rem→px'd by `postcss-shadow-dom.mjs`.
+- EME hook (`entrypoints/eme.content.ts`, MAIN world) is detection-only; it sets `data-mydm-eme` on <html>
+  because the widget script (document_idle) may load after the page called EME.
+- Never ship GPL/nonfree ffmpeg (licensing). `fetch-sidecars.sh` refuses such builds.
 - Never add DRM circumvention. DRM is detected (`media/drm.rs`, EME hook in the extension) and refused.
 
 ## Conventions

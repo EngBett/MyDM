@@ -255,6 +255,28 @@ fn ytdlp_path(engine: &Engine) -> Result<PathBuf> {
         .ok_or_else(|| Error::Media("yt-dlp was not found. Install it or set its path in Settings → Media.".into()))
 }
 
+/// LGPL ffmpeg builds without libmp3lame (e.g. the bundled macOS one) can't produce MP3;
+/// the MP3 option is hidden then. Cached per ffmpeg path.
+pub async fn ffmpeg_can_encode_mp3(ffmpeg: Option<&Path>) -> bool {
+    static CACHE: std::sync::Mutex<Option<(Option<PathBuf>, bool)>> = std::sync::Mutex::new(None);
+    let key = ffmpeg.map(Path::to_path_buf);
+    if let Some((k, v)) = CACHE.lock().unwrap().as_ref() {
+        if *k == key {
+            return *v;
+        }
+    }
+    let bin = key.clone().unwrap_or_else(|| PathBuf::from(super::tools::exe_name("ffmpeg")));
+    let out = tokio::process::Command::new(bin)
+        .args(["-hide_banner", "-encoders"])
+        .stdin(Stdio::null())
+        .kill_on_drop(true)
+        .output()
+        .await;
+    let ok = out.map(|o| String::from_utf8_lossy(&o.stdout).contains("libmp3lame")).unwrap_or(false);
+    *CACHE.lock().unwrap() = Some((key, ok));
+    ok
+}
+
 /// Fetch a manifest and refuse DRM-protected ones before handing anything to yt-dlp.
 pub async fn manifest_drm_check(engine: &Engine, url: &str, headers: &BTreeMap<String, String>) -> Result<bool> {
     let resp = engine.client().get(url).headers(crate::engine::http::header_map(headers)).send().await?;
@@ -295,7 +317,12 @@ pub async fn resolve(
         )));
     }
     let v: Value = serde_json::from_slice(&out.stdout).map_err(|e| Error::Media(format!("bad yt-dlp output: {e}")))?;
-    Ok(parse_info(&v))
+    let mut r = parse_info(&v);
+    let ffmpeg = engine.media.read().unwrap().ffmpeg.clone();
+    if !ffmpeg_can_encode_mp3(ffmpeg.as_deref()).await {
+        r.formats.retain(|f| f.id != FMT_AUDIO_MP3);
+    }
+    Ok(r)
 }
 
 /// Run (or resume) a yt-dlp download job. Pause = kill the process; resume = rerun

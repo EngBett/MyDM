@@ -13,7 +13,8 @@
     "postinstall": "wxt prepare",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e": "node e2e/widget.e2e.mjs"
   },
   "dependencies": {
     "@fontsource-variable/source-sans-3": "^5",
@@ -29,6 +30,7 @@
     "@types/react-dom": "^19",
     "@wxt-dev/module-react": "^1.2.2",
     "postcss": "^8",
+    "puppeteer": "^26",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^3",

@@ -51,13 +51,17 @@ export default defineContentScript({
       }
     })
 
-    // DRM signal from the MAIN-world EME observer.
+    // DRM signal from the MAIN-world EME observer (attribute = it fired before we loaded).
+    const markDrm = () => {
+      tracker.setDrm()
+      void browser.runtime.sendMessage({ type: "drm:detected" }).catch(() => {})
+    }
+    if (document.documentElement.hasAttribute("data-mydm-eme")) markDrm()
     window.addEventListener(
       "message",
       (e) => {
         if (e.source !== window || (e.data as { source?: string })?.source !== "mydm-eme") return
-        tracker.setDrm()
-        void browser.runtime.sendMessage({ type: "drm:detected" }).catch(() => {})
+        markDrm()
       },
       { signal: abort.signal },
     )

@@ -11,7 +11,11 @@ export default defineContentScript({
   runAt: "document_start",
   world: "MAIN",
   main() {
-    const notify = () => window.postMessage({ source: "mydm-eme", type: "drm" }, "*")
+    // The DOM attribute covers EME calls made before the widget script (document_idle) listens.
+    const notify = () => {
+      document.documentElement.setAttribute("data-mydm-eme", "1")
+      window.postMessage({ source: "mydm-eme", type: "drm" }, "*")
+    }
     const nav = navigator as Navigator & { requestMediaKeySystemAccess?: Navigator["requestMediaKeySystemAccess"] }
     const original = nav.requestMediaKeySystemAccess
     if (typeof original === "function") {
