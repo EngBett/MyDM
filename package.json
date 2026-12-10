@@ -1,0 +1,19 @@
+{
+  "name": "mydm",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "pnpm --filter @mydm/desktop tauri dev",
+    "build": "pnpm --filter @mydm/desktop tauri build",
+    "tauri": "pnpm --filter @mydm/desktop tauri",
+    "lint": "pnpm -r --parallel lint && cargo clippy --workspace --all-targets -- -D warnings",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --if-present test && cargo test --workspace",
+    "test:rust": "cargo test --workspace",
+    "fixtures": "cargo run -p mydm-fixtures",
+    "fixtures:media": "bash test-fixtures/scripts/generate-media.sh",
+    "ext:dev": "pnpm --filter @mydm/extension dev",
+    "ext:build": "pnpm --filter @mydm/extension build:all"
+  }
+}

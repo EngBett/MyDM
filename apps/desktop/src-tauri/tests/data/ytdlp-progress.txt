@@ -1,0 +1,8 @@
+MYDM {"status": "downloading", "downloaded_bytes": 1024, "total_bytes": 1500000, "tmpfilename": "/tmp/x/Test pattern [abc].f1.mp4.part", "filename": "/tmp/x/Test pattern [abc].f1.mp4", "eta": 3, "speed": 500000.5, "elapsed": 0.1, "_eta_str": "00:03"}
+MYDM {"status": "downloading", "downloaded_bytes": 500000, "total_bytes": 1500000, "filename": "/tmp/x/Test pattern [abc].f1.mp4", "eta": 2, "speed": 500000.0, "elapsed": 1.0}
+MYDM {"status": "downloading", "downloaded_bytes": 1500000, "total_bytes": 1500000, "filename": "/tmp/x/Test pattern [abc].f1.mp4", "eta": 0, "speed": 510000.0, "elapsed": 3.0}
+MYDM {"status": "finished", "downloaded_bytes": 1500000, "total_bytes": 1500000, "filename": "/tmp/x/Test pattern [abc].f1.mp4", "elapsed": 3.0}
+MYDM {"status": "downloading", "downloaded_bytes": 100000, "total_bytes_estimate": 300000, "filename": "/tmp/x/Test pattern [abc].f2.m4a", "fragment_index": 1, "fragment_count": 3, "eta": 1, "speed": null}
+MYDM {"status": "downloading", "downloaded_bytes": 300000, "total_bytes_estimate": 300000, "filename": "/tmp/x/Test pattern [abc].f2.m4a", "fragment_index": 3, "fragment_count": 3, "eta": 0, "speed": 300000.0}
+MYDM {"status": "finished", "downloaded_bytes": 300000, "total_bytes": 300000, "filename": "/tmp/x/Test pattern [abc].f2.m4a"}
+MYDMFILE /tmp/out/Test pattern [abc].mp4

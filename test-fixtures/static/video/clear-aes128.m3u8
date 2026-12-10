@@ -1,0 +1,8 @@
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-TARGETDURATION:4
+# AES-128 with a plain key URI is not DRM; must be classified as downloadable.
+#EXT-X-KEY:METHOD=AES-128,URI="key.bin",IV=0x00000000000000000000000000000001
+#EXTINF:4.0,
+segment0.ts
+#EXT-X-ENDLIST

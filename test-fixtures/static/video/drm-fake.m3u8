@@ -1,0 +1,8 @@
+#EXTM3U
+#EXT-X-VERSION:5
+#EXT-X-TARGETDURATION:4
+# Fake DRM fixture for classification tests only. No real content or keys.
+#EXT-X-KEY:METHOD=SAMPLE-AES,URI="skd://fake-key-id",KEYFORMAT="com.apple.streamingkeydelivery",KEYFORMATVERSIONS="1"
+#EXTINF:4.0,
+segment0.ts
+#EXT-X-ENDLIST

@@ -1,0 +1,23 @@
+[package]
+name = "mydm-fixtures"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Local HTTP fixture server for MyDM tests"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "mydm-fixtures"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["fs"] }
+bytes = "1"
+futures-util = "0.3"
+async-stream = "0.3"
+rand = "0.9"
