@@ -92,7 +92,7 @@ export function AppSidebar() {
       >
         <div
           data-tauri-drag-region
-          className="flex items-center gap-2 px-1 font-heading font-semibold"
+          className="flex items-center gap-2 px-1 font-heading font-semibold macos:pl-20 macos:group-data-[collapsible=icon]:hidden"
         >
           <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
             <ArrowDownToLineIcon className="size-4" />

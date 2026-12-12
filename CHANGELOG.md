@@ -4,6 +4,12 @@ All notable changes to MyDM. Format: [Keep a Changelog](https://keepachangelog.c
 
 ## [Unreleased]
 
+### Window chrome per OS
+- macOS: native traffic lights over the title bar (`titleBarStyle: Overlay` in `tauri.macos.conf.json`) instead of Windows-style buttons; the sidebar header and title bar leave room for them.
+- Windows: 46px caption buttons, red close on hover (also fixed in dark mode). Linux: round GNOME-style buttons.
+- `data-platform` is set on `<html>` before first paint, and the `macos:` / `windows:` / `linux:` Tailwind variants key off it.
+- Fix: double-clicking the title bar maximized and then immediately restored the window (Tauri's drag region already handles double-click).
+
 ### Phase 7 — Polish, packaging, CI
 - GitHub Actions: `ci.yml` runs lint and typecheck, plus TS and Rust tests (including HLS/DASH) on Linux, macOS and Windows, checks that the generated bindings are current, and builds the extension zips. `release.yml` runs `tauri-action` for macOS arm64/x64, Windows and Linux with sidecars, attaches the extension zips, and creates a draft release.
 - Root README: screenshots, install, pairing, building, auto-update setup (keys aren't committed), troubleshooting, legal note.

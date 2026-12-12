@@ -4,6 +4,7 @@ import "@fontsource-variable/source-sans-3"
 import "./globals.css"
 import { AppShell } from "@/components/app-shell"
 import { ThemeProvider } from "@/components/theme-provider"
+import { platformScript } from "@/lib/platform"
 
 export const metadata: Metadata = {
   title: "MyDM",
@@ -15,6 +16,9 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning className="font-sans antialiased">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: platformScript }} />
+      </head>
       <body>
         <ThemeProvider>
           <AppShell>{children}</AppShell>

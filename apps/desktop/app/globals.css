@@ -1,5 +1,10 @@
 @import "@mydm/ui/globals.css";
 
+/* data-platform is set on <html> by lib/platform.ts before first paint */
+@custom-variant macos (&:where([data-platform="macos"], [data-platform="macos"] *));
+@custom-variant windows (&:where([data-platform="windows"], [data-platform="windows"] *));
+@custom-variant linux (&:where([data-platform="linux"], [data-platform="linux"] *));
+
 /* Desktop-app specifics */
 html,
 body {
